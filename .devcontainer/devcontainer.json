@@ -1,0 +1,25 @@
+{
+  "name": "Reify C++23 3D Starter (v0.3.0)",
+  "image": "mcr.microsoft.com/devcontainers/cpp:ubuntu-24.04",
+  "postCreateCommand": "bash scripts/bootstrap.sh",
+  "waitFor": "postCreateCommand",
+  "remoteEnv": {
+    "REIFY_SDK_ROOT": "${containerWorkspaceFolder}/.reify-sdk",
+    "REIFY_SDK_PREFIX": "${containerWorkspaceFolder}/.reify-sdk",
+    "CMAKE_PREFIX_PATH": "${containerWorkspaceFolder}/.reify-sdk",
+    "PATH": "${containerWorkspaceFolder}/.reify-sdk/bin:${containerEnv:PATH}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools"
+      ],
+      "settings": {
+        "cmake.configureSettings": {
+          "CMAKE_PREFIX_PATH": "${workspaceFolder}/.reify-sdk"
+        }
+      }
+    }
+  }
+}

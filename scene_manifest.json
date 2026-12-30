@@ -1,0 +1,66 @@
+{
+  "schema": "reify.scene_manifest/1",
+  "atmosphere": {
+    "sky_zenith": [0.08, 0.14, 0.24],
+    "sky_horizon": [0.32, 0.42, 0.56],
+    "ambient_sky": [0.24, 0.28, 0.36],
+    "ambient_ground": [0.10, 0.12, 0.14],
+    "fog_color": [0.24, 0.32, 0.44],
+    "fog_density": 0.0018,
+    "exposure": 1.15
+  },
+  "materials": [
+    {
+      "id": 0,
+      "name": "courtyard_slate_floor",
+      "base_color_factor": [0.20, 0.24, 0.30, 1.0],
+      "metallic": 0.06,
+      "roughness": 0.78
+    },
+    {
+      "id": 1,
+      "name": "monolith_steel",
+      "base_color_factor": [0.36, 0.42, 0.50, 1.0],
+      "metallic": 0.45,
+      "roughness": 0.40
+    },
+    {
+      "id": 2,
+      "name": "player_beacon_amber",
+      "base_color_factor": [0.98, 0.68, 0.14, 1.0],
+      "metallic": 0.25,
+      "roughness": 0.30,
+      "emissive_factor": [0.40, 0.22, 0.02]
+    },
+    {
+      "id": 3,
+      "name": "target_resonance_emerald",
+      "base_color_factor": [0.14, 0.84, 0.52, 1.0],
+      "metallic": 0.20,
+      "roughness": 0.35,
+      "emissive_factor": [0.04, 0.30, 0.16]
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "source": "procedural",
+      "preset": "plane",
+      "size": [14.0, 0.1, 10.0],
+      "default_material_id": 0
+    },
+    {
+      "id": 1,
+      "source": "procedural",
+      "preset": "box",
+      "size": [1.0, 1.0, 1.0],
+      "default_material_id": 1
+    },
+    {
+      "id": 2,
+      "source": "procedural",
+      "preset": "unit_cube",
+      "default_material_id": 2
+    }
+  ]
+}

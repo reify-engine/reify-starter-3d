@@ -1,0 +1,56 @@
+name: CI — Build, Replay & Gate Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    name: Build & Verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux C++23 build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build pkg-config libpng-dev libssl-dev zlib1g-dev
+
+      - name: Install macOS Ninja build tool
+        if: runner.os == 'macOS'
+        run: |
+          if ! command -v ninja >/dev/null 2>&1; then
+            brew install ninja
+          fi
+
+      - name: Setup Reify C++23 SDK (dogfooding reify-engine/setup-reify@v1)
+        uses: reify-engine/setup-reify@v1
+        with:
+          version: v0.3.0
+          verify-continuum: "true"
+
+      - name: Build plugin, verify 0-bit replay, scan, fuzz & generate bundle
+        run: bash ./verify.sh --out "${RUNNER_TEMP}/starter_verify"
+
+      - name: Run headless reify gate and upload receipt.sha256
+        uses: reify-engine/setup-reify@v1
+        with:
+          version: v0.3.0
+          verify-continuum: "false"
+          run-gate: "true"
+          policy: ./policy.json
+          bundle: ${{ runner.temp }}/starter_verify/bundle/bundle.json
+          manifest: ./scene_manifest.json
+          upload-receipt: "true"
+          receipt-artifact-name: starter-3d-gate-receipt-${{ matrix.os }}

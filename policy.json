@@ -1,0 +1,20 @@
+{
+  "version": "ae.policy/2",
+  "capabilities": [
+    "custom_invariants",
+    "text_ui"
+  ],
+  "G1": {
+    "min_ticks": 120,
+    "independent_fuzz_ticks": 240,
+    "require_all_l3_cells": true,
+    "required_l3_cells_by_game": {
+      "reify_starter_3d": [
+        "beacon_aligned"
+      ]
+    }
+  },
+  "G5": {
+    "min_wcag_contrast": 4.5
+  }
+}

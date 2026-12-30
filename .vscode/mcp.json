@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "reify": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["${workspaceFolder}/mcp/reify_mcp_server.py"]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "reify": {
+      "command": "python3",
+      "args": ["./mcp/reify_mcp_server.py"]
+    }
+  }
+}
