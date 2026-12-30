@@ -33,6 +33,8 @@ if [[ "$OS_NAME" == "Linux" ]] && command -v apt-get >/dev/null 2>&1; then
   dpkg -s libpng-dev >/dev/null 2>&1 || MISSING_PKGS+=(libpng-dev)
   dpkg -s libssl-dev >/dev/null 2>&1 || MISSING_PKGS+=(libssl-dev)
   dpkg -s zlib1g-dev >/dev/null 2>&1 || MISSING_PKGS+=(zlib1g-dev)
+  dpkg -s libvulkan1 >/dev/null 2>&1 || MISSING_PKGS+=(libvulkan1)
+  dpkg -s libshaderc1 >/dev/null 2>&1 || MISSING_PKGS+=(libshaderc1)
   dpkg -s fonts-dejavu-core >/dev/null 2>&1 || MISSING_PKGS+=(fonts-dejavu-core)
   if [[ ${#MISSING_PKGS[@]} -gt 0 ]]; then
     echo "[bootstrap] Installing Linux C++23 build dependencies: ${MISSING_PKGS[*]}"

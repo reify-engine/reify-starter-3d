@@ -512,8 +512,22 @@ void v3_fuzz_event(const void* state_buf, uint64_t rng, uint32_t, AeInputEventV3
     out_ev->tick = s ? s->tick : 0ULL;
     out_ev->source = 3u;
     out_ev->command_id = static_cast<uint32_t>((rng & 0xFFFFu) + 1u);
-    static constexpr uint32_t kActions[8] = { 2u, 2u, 2u, 2u, 1u, 3u, 4u, 7u };
-    out_ev->action = kActions[rng % 8u];
+    if (s && (rng % 3u) != 0u) {
+        if (s->beacon_z_um > 250000LL) {
+            out_ev->action = 3u; // steer -Z back toward center
+        } else if (s->beacon_z_um < -250000LL) {
+            out_ev->action = 4u; // steer +Z back toward center
+        } else if (s->beacon_x_um < kTargetXUm) {
+            out_ev->action = 2u; // steer +X toward target pad
+        } else if (s->beacon_x_um > kTargetXUm) {
+            out_ev->action = 1u; // steer -X toward target pad
+        } else {
+            out_ev->action = 7u; // resonance pulse
+        }
+        return;
+    }
+    static constexpr uint32_t kActions[5] = { 1u, 2u, 3u, 4u, 7u };
+    out_ev->action = kActions[rng % 5u];
 }
 
 int v3_step_events(const void* state_buf,
