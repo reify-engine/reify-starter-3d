@@ -79,7 +79,7 @@ h_rep = rep["state_chain_sha256"]
 assert re.fullmatch(r"[0-9a-f]{64}", h_bot), f"Unexpected hash: {h_bot}"
 assert h_bot == h_rep, f"State chain mismatch: {h_bot} != {h_rep}"
 assert bot["hud_chain_sha256"] == rep["hud_chain_sha256"], "HUD chain mismatch"
-assert bot["l3_event_mask"] == 1, f"Expected l3_event_mask=1, got {bot['l3_event_mask']}"
+assert int(str(bot["l3_event_mask"]), 0) == 1, f"Expected l3_event_mask=1, got {bot['l3_event_mask']}"
 print(f"  0-bit replay verified: state_chain_sha256={h_bot}")
 PY
 
